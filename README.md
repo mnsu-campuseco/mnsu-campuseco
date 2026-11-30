@@ -300,9 +300,49 @@ but they are seeded demonstration accounts on a local database. The system has
 not been deployed or load-tested, and the Node telemetry feed is simulated
 rather than read from real hardware.
 
+## Running every test
+
+Four suites. MySQL, PHP and the Node runtime must be up for the last two.
+
+```sh
+npm test
+```
+
+```sh
+npx playwright test
+```
+
+```sh
+npx playwright test --config=playwright.phase3.config.cjs
+```
+
+```sh
+npm run test:stack
+```
+
+4 model tests, 11 Phase 2 browser tests, 9 Phase 3 browser tests and 55 checks
+against the running stack — **79 in total**. On Windows PowerShell blocks npm's
+own launcher script, so use `node tools/stack.cjs` and `node tools/reset-db.cjs`
+in place of `npm run stack` and `npm run db:reset`.
+
+## Deployment
+
+[`docs/deployment-notes.md`](docs/deployment-notes.md) covers every setting that
+can be configured from the environment, what deploying each of the three pieces
+involves, and an honest list of what would have to change before this ran
+anywhere real — `php -S` is a development server, the demo credentials are
+published in this repository, and there is no HTTPS.
+
 ## Submission
 
-Phase 3 is due **Monday, November 9, 2026**, with Progress Report 3 and
-Technical Presentation 2 in class. Submit once per group through D2L with the
-[repository link](https://github.com/mnsu-campuseco/mnsu-campuseco). Document
-individual contributions from actual work and commit history.
+Phase 3 was submitted on **November 9, 2026** with Progress Report 3, and
+Technical Presentation 2 was delivered in class on November 16.
+
+The final system presentation is **November 30 and December 2, 2026**. The D2L
+dropbox takes the presentation file and this
+[repository link](https://github.com/mnsu-campuseco/mnsu-campuseco), once per
+group. Presentation materials are in `docs/`: `Final_Presentation.pptx`,
+`MNSU_CampusEco_Final_Presentation_Parts.docx` and `demo-runbook.md`.
+
+Individual contributions are recorded in each progress report and are visible
+in the commit history.
