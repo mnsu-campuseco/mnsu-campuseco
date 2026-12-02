@@ -83,7 +83,9 @@
 
           <section class="panel">
             <h2>Live cart telemetry</h2>
-            <p class="hint">Polled from the Node runtime on port 3000, every 4 seconds.</p>
+            <p class="hint">Streamed from the Node runtime on port 3000, a new frame every
+              2 seconds. This page no longer polls; it falls back to polling only if
+              the browser cannot open the stream.</p>
             <ul class="cart-list">
               <li ng-repeat="c in live" ng-class="{ low: c.lowBattery }">
                 <strong>{{ c.id }}</strong> &middot; {{ c.battery }}%
